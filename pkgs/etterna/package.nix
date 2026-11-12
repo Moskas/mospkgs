@@ -4,8 +4,6 @@
   fetchurl,
   cmake,
   nasm,
-  gtk2,
-  glib,
   alsa-lib,
   libmad,
   libogg,
@@ -14,6 +12,9 @@
   libpulseaudio,
   udev,
   openssl,
+  zlib,
+  brotli,
+  zstd,
   doxygen,
   pkg-config,
   libX11,
@@ -21,6 +22,7 @@
   libGL,
   libXpm,
   libXext,
+  libXrandr,
   libXxf86vm,
   vulkan-headers,
   vulkan-loader,
@@ -66,8 +68,6 @@ stdenv.mkDerivation {
   ];
 
   buildInputs = [
-    gtk2
-    glib
     alsa-lib
     libmad
     libogg
@@ -76,12 +76,16 @@ stdenv.mkDerivation {
     libpulseaudio
     udev
     openssl
+    zlib
+    brotli
+    zstd
     doxygen
     libX11
     libGLU
     libGL
     libXpm
     libXext
+    libXrandr
     libXxf86vm
     vulkan-headers
     vulkan-loader
@@ -93,8 +97,6 @@ stdenv.mkDerivation {
 
   cmakeFlags = [
     "-DCMAKE_BUILD_TYPE=Release"
-    "-DGTK2_GDKCONFIG_INCLUDE_DIR=${gtk2.out}/lib/gtk-2.0/include"
-    "-DGTK2_GLIBCONFIG_INCLUDE_DIR=${glib.out}/lib/glib-2.0/include"
     "-DWITH_CRASHPAD=OFF"
     "-DWITH_VULKAN_LINUX_EXTRAS=ON"
   ];
