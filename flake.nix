@@ -1,17 +1,12 @@
 {
   description = "Moskas' packages and modules flake";
 
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-  };
-
+  # Inputs are pinned by tack: edit .tack/pins.toml, relock with `tack update`
   outputs =
-    {
-      self,
-      nixpkgs,
-      ...
-    }@inputs:
+    { ... }@args:
     let
+      inherit ((import ./.tack) { overrides = args.tackOverrides or { }; }) nixpkgs;
+
       systems = [
         "x86_64-linux"
         "aarch64-linux"

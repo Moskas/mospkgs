@@ -9,6 +9,7 @@ on:
       - 'modules/**'
       - 'flake.nix'
       - 'flake.lock'
+      - '.tack/**'
       - 'build-and-cache.sh'
       - '.github/workflows/**'
   pull_request:
